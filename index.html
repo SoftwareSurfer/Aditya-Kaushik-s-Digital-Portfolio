@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0E1C">
+<title>Aditya Kaushik, Computer Science at the University of Maryland</title>
+<meta name="description" content="Aditya Kaushik studies computer science at the University of Maryland, College Park, specializing in machine learning. Co-founder of Agrima AI.">
+<meta property="og:title" content="Aditya Kaushik">
+<meta property="og:description" content="Computer science at the University of Maryland, specializing in machine learning. Co-founder of Agrima AI.">
+<meta property="og:type" content="profile">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0E1C'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia' font-size='30' fill='%238FA6FF'%3EAK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@property --accent { syntax: '<color>'; inherits: true; initial-value: #8FA6FF; }
+
+:root {
+  --bg: #0B0E1C;
+  --surface: #141932;
+  --line: #262D4D;
+  --text: #EEF0F8;
+  --muted: #A6AECB;
+  --display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --pad: clamp(20px, 4.5vw, 64px);
+  --ease: cubic-bezier(.2, .7, .1, 1);
+  --spring: cubic-bezier(.3, 1.4, .5, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body {
+  --accent: #8FA6FF;
+  background: var(--bg); color: var(--text);
+  font-family: var(--body); font-size: 17px; line-height: 1.6;
+  overflow-x: hidden;
+  transition: --accent 1s ease;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Layers */
+.tint {
+  position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(70vw 60vh at 85% -10%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%),
+    radial-gradient(60vw 50vh at -10% 110%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%);
+}
+#field { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+main, .footer { position: relative; z-index: 1; }
+.grain {
+  position: fixed; inset: -50%; z-index: 70; pointer-events: none; opacity: .06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); } 20% { transform: translate(-3%, 2%); } 40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); } 80% { transform: translate(3%, 3%); } 100% { transform: translate(0, 0); }
+}
+.progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; z-index: 60; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
+
+/* Buttons and links */
+.btn {
+  --c2: var(--c, var(--accent));
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 13px 22px; border-radius: 999px;
+  font-weight: 700; font-size: 15.5px; letter-spacing: .01em;
+  background: var(--c2); color: #0A0E22;
+  box-shadow: 0 12px 34px -14px color-mix(in srgb, var(--c2) 80%, transparent);
+  transition: box-shadow .3s ease, background .3s ease, color .3s ease;
+  will-change: transform;
+}
+.btn svg { width: 17px; height: 17px; flex: none; transition: transform .35s var(--ease); }
+.btn:hover { box-shadow: 0 16px 44px -12px color-mix(in srgb, var(--c2) 95%, transparent); }
+.btn:hover svg { transform: translate(3px, -3px); }
+.btn.ghost { background: color-mix(in srgb, var(--c2) 10%, transparent); color: var(--text); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c2) 70%, transparent); }
+.btn.ghost:hover { background: color-mix(in srgb, var(--c2) 22%, transparent); }
+.btn.small { padding: 9px 16px; font-size: 14px; }
+
+/* Header */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px var(--pad);
+  transition: background .4s ease, backdrop-filter .4s ease, padding .4s ease;
+}
+.header.scrolled { background: color-mix(in srgb, var(--bg) 72%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); padding-top: 12px; padding-bottom: 12px; }
+.mark { font-family: var(--display); font-weight: 600; font-size: 21px; letter-spacing: 0; }
+.header nav { display: flex; align-items: center; gap: clamp(14px, 2.6vw, 32px); font-weight: 600; font-size: 15px; }
+.navlink { position: relative; padding: 4px 0; }
+.navlink::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: 100% 50%; transition: transform .35s var(--ease); }
+.navlink:hover::after { transform: scaleX(1); transform-origin: 0 50%; }
+
+/* Section rail */
+.rail { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 45; display: flex; flex-direction: column; gap: 14px; }
+.rail a { position: relative; display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--line); transition: background .3s ease, transform .3s var(--spring); }
+.rail a.on { background: var(--dot); transform: scale(1.45); }
+.rail a span { position: absolute; right: 22px; top: 50%; transform: translate(6px, -50%); white-space: nowrap; font-size: 13px; font-weight: 600; color: var(--text); background: var(--surface); padding: 4px 10px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease; }
+.rail a:hover span, .rail a:focus-visible span { opacity: 1; transform: translate(0, -50%); }
+
+/* Text reveal */
+.line { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+.line > span { display: inline-block; transform: translateY(110%); transition: transform 1s var(--ease); transition-delay: var(--d, 0s); }
+.on .line > span, .line.on > span { transform: none; }
+[data-at] { transition: opacity .7s ease, transform .8s var(--ease), filter .7s ease; }
+[data-at]:not(.ch-title):not(.call-demo):not(h1) { opacity: 0; transform: translateY(26px); filter: blur(6px); }
+[data-at].on:not(.ch-title):not(.call-demo):not(h1) { opacity: 1; transform: none; filter: none; }
+
+/* Hero */
+.hero { position: relative; min-height: 100svh; padding: 96px var(--pad) 40px; display: grid; grid-template-rows: 1fr auto; gap: 28px; }
+.hero-top { display: grid; grid-template-columns: 1fr minmax(240px, 28vw); gap: clamp(24px, 4vw, 56px); align-items: end; }
+.hero-name { font-family: var(--display); font-weight: 500; font-variation-settings: 'opsz' 144; font-size: clamp(64px, 11.5vw, 196px); line-height: .98; letter-spacing: -.012em; }
+.hero-name .line:nth-child(2) > span { font-style: italic; font-weight: 400; }
+.hero-photo { position: relative; aspect-ratio: 4 / 5; border-radius: 22px; transform-style: preserve-3d; transition: transform .2s ease-out; will-change: transform; }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.hero-photo::before { content: ''; position: absolute; inset: -1px; border-radius: 23px; padding: 1px; background: linear-gradient(140deg, var(--accent), transparent 45%, #FFC97A); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: .8; }
+.hero-photo::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(400px circle at var(--gx, 50%) var(--gy, 0%), rgba(255,255,255,.18), transparent 50%); pointer-events: none; }
+.hero-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: end; }
+.hero-intro { color: var(--muted); font-size: 18px; max-width: 54ch; }
+.hero-intro strong { color: var(--text); font-weight: 600; }
+.chips { list-style: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; max-width: 640px; }
+.chip { display: inline-flex; align-items: center; gap: 9px; padding: 9px 16px; border-radius: 999px; font-size: 14.5px; font-weight: 600; background: color-mix(in srgb, var(--dot) 10%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dot) 45%, transparent); transition: background .3s ease; }
+.chip:hover { background: color-mix(in srgb, var(--dot) 24%, transparent); }
+.chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--dot); }
+.scroll-cue { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); width: 24px; height: 38px; border-radius: 14px; box-shadow: inset 0 0 0 1.5px var(--muted); opacity: .7; }
+.scroll-cue::after { content: ''; position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--text); animation: cue 1.6s ease-in-out infinite; }
+@keyframes cue { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(12px); opacity: 0; } 100% { opacity: 0; } }
+
+/* Chapters: pinned, scroll-driven sections */
+.chapter { position: relative; }
+.pin { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: minmax(0, 47%) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding: 70px calc(var(--pad) + 26px) 30px var(--pad); }
+.ch-content { max-width: 620px; }
+.ch-title { font-family: var(--display); font-weight: 500; font-variation-settings: 'opsz' 144; font-size: clamp(46px, 6.4vw, 108px); line-height: 1; letter-spacing: -.01em; color: var(--c); margin-bottom: 22px; }
+.ch-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.ch-meta span { font-size: 13.5px; font-weight: 600; color: var(--muted); padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px var(--line); }
+.ch-blurb { font-size: clamp(17px, 1.35vw, 20px); line-height: 1.6; }
+.ch-stats { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
+.stat { min-width: 140px; flex: 1 1 140px; max-width: 200px; padding: 16px 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 0 0 1px var(--line); transform-style: preserve-3d; transition: box-shadow .3s ease, transform .2s ease-out; }
+.stat:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 60%, transparent); }
+.stat b { display: block; font-family: var(--display); font-weight: 600; font-size: clamp(30px, 2.6vw, 40px); line-height: 1.05; color: var(--c); }
+.stat span { display: block; margin-top: 6px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+.ch-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.ch-visual-note { position: absolute; right: calc(var(--pad) + 26px); bottom: 26px; font-size: 13px; color: var(--muted); opacity: 0; transition: opacity .6s ease; }
+.ch-visual-note.on { opacity: .85; }
+
+/* Agrima call demo */
+.call-demo { display: grid; grid-template-columns: 320px 300px; gap: 26px; justify-content: center; align-items: center; transition: opacity .8s ease, transform 1s var(--ease); }
+.call-demo:not(.on) { opacity: 0; transform: translateY(40px) scale(.97); }
+.phone {
+  position: relative; border-radius: 44px; padding: 14px 14px 18px;
+  background: linear-gradient(160deg, #1A2142, #0A0D1C 60%);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 40px 90px -30px color-mix(in srgb, var(--c) 60%, transparent), inset 0 1px 0 rgba(255,255,255,.08);
+  transform-style: preserve-3d; transition: transform .2s ease-out;
+}
+.island { width: 104px; height: 28px; border-radius: 16px; background: #000; margin: 2px auto 10px; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; }
+.island i { width: 7px; height: 7px; border-radius: 50%; background: #3BD671; box-shadow: 0 0 10px #3BD671; }
+.caller { text-align: center; padding-bottom: 10px; }
+.caller small { display: block; color: var(--muted); font-size: 12.5px; }
+.caller b { display: block; font-size: 20px; font-weight: 700; margin: 2px 0; }
+.wave { display: flex; justify-content: center; align-items: center; gap: 3px; height: 22px; margin: 4px 0 6px; }
+.wave i { width: 3px; height: 6px; border-radius: 2px; background: var(--muted); opacity: .5; transition: background .3s ease; }
+.phone.talk-agent .wave i { background: var(--c); opacity: 1; animation: eq .7s ease-in-out infinite; }
+.phone.talk-caller .wave i { background: #E6E9F5; opacity: .9; animation: eq .7s ease-in-out infinite; }
+.wave i:nth-child(2n) { animation-delay: -.2s !important; } .wave i:nth-child(3n) { animation-delay: -.45s !important; } .wave i:nth-child(5n) { animation-delay: -.1s !important; }
+@keyframes eq { 0%, 100% { height: 5px; } 50% { height: 20px; } }
+.transcript { list-style: none; height: 330px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 0; padding: 0 2px; border-radius: 22px; background: rgba(255,255,255,.025); }
+.transcript li {
+  max-width: 86%; font-size: 14px; line-height: 1.4; border-radius: 17px;
+  max-height: 0; padding: 0 13px; margin: 0; opacity: 0; transform: translateY(12px) scale(.96);
+  transition: max-height .35s var(--ease), padding .35s var(--ease), margin .35s var(--ease), opacity .3s ease, transform .4s var(--spring);
+}
+.transcript li.show { max-height: 120px; padding: 9px 13px; margin: 4px 8px; opacity: 1; transform: none; }
+.transcript .caller-line { align-self: flex-start; background: #232B4D; border-bottom-left-radius: 6px; }
+.transcript .agent-line { align-self: flex-end; background: var(--c); color: #0A0E22; font-weight: 500; border-bottom-right-radius: 6px; }
+.transcript .typing { display: flex; gap: 5px; align-self: flex-end; background: var(--c); border-bottom-right-radius: 6px; }
+.transcript .typing.show { padding: 12px 15px; }
+.transcript .typing i { width: 6px; height: 6px; border-radius: 50%; background: #0A0E22; opacity: .5; animation: dots 1s infinite; }
+.transcript .typing i:nth-child(2) { animation-delay: .15s; } .transcript .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes dots { 50% { transform: translateY(-3px); opacity: 1; } }
+.ticket {
+  position: relative; border-radius: 20px; padding: 20px 20px 18px; color: #121730;
+  background: linear-gradient(170deg, #FBF9F3, #EFEBDF);
+  box-shadow: 0 30px 70px -28px rgba(0,0,0,.75); transform-style: preserve-3d; transition: transform .2s ease-out;
+}
+.ticket-head { display: flex; justify-content: space-between; align-items: baseline; }
+.ticket-head b { font-family: var(--display); font-weight: 600; font-size: 22px; }
+.ticket-head span { font-size: 13px; color: #5C6280; font-weight: 600; }
+.ticket-src { font-size: 12.5px; color: #5C6280; margin: 2px 0 12px; padding-bottom: 12px; border-bottom: 1px dashed #CFC9B8; }
+.ticket dl { display: grid; grid-template-columns: 70px 1fr; gap: 9px 10px; font-size: 14px; }
+.ticket dt { color: #5C6280; font-weight: 500; }
+.ticket dd { font-weight: 700; border-radius: 6px; transition: color .3s ease, background .6s ease; }
+.ticket dd.empty { color: #B8B3A4; font-weight: 500; }
+.ticket dd.flash { background: color-mix(in srgb, var(--c) 30%, transparent); }
+.cal { margin-top: 14px; padding: 10px 12px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px #E3DFD3; font-size: 12px; color: #5C6280; }
+.cal-head { display: flex; justify-content: space-between; font-weight: 700; color: #121730; margin-bottom: 6px; }
+.cal-row { display: grid; grid-template-columns: 38px 1fr; align-items: center; height: 24px; border-top: 1px solid #EEEBE2; }
+.cal-event { grid-column: 2; height: 20px; border-radius: 6px; background: var(--c); color: #0A0E22; font-weight: 700; display: flex; align-items: center; padding: 0 8px; transform: scaleX(0); transform-origin: 0 50%; opacity: 0; transition: transform .5s var(--spring), opacity .3s ease; }
+.ticket.done .cal-event { transform: none; opacity: 1; }
+.stamp { position: absolute; right: 16px; top: 58px; font-family: var(--display); font-weight: 700; font-size: 22px; color: #22803B; border: 3px solid #22803B; border-radius: 10px; padding: 0 12px; transform: rotate(-10deg) scale(1.8); opacity: 0; transition: transform .45s var(--spring), opacity .25s ease; }
+.ticket.done .stamp { opacity: 1; transform: rotate(-10deg) scale(1); }
+.demo-caption { grid-column: 1 / -1; text-align: center; color: var(--muted); font-size: 13.5px; }
+
+/* Also: horizontal scroll track */
+.also { position: relative; }
+.also .pin { display: block; padding: 0; overflow: hidden; }
+.also-head { position: absolute; left: var(--pad); top: clamp(80px, 13vh, 130px); }
+.also-head h2 { font-family: var(--display); font-weight: 500; font-variation-settings: 'opsz' 144; font-size: clamp(42px, 5vw, 80px); line-height: 1; }
+.also-head p { color: var(--muted); margin-top: 8px; }
+.track { position: absolute; left: 0; top: 50%; display: flex; gap: 22px; padding: 0 var(--pad); transform: translateY(-36%); will-change: transform; }
+.card {
+  flex: none; width: clamp(260px, 26vw, 360px); min-height: 230px; padding: 26px; border-radius: 26px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--k) 16%, #141932), #12172E 70%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k) 35%, transparent);
+  display: flex; flex-direction: column; justify-content: space-between;
+  transform-style: preserve-3d; transition: transform .2s ease-out, box-shadow .3s ease;
+}
+.card:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k) 80%, transparent), 0 30px 60px -30px color-mix(in srgb, var(--k) 60%, transparent); }
+.card em { font-style: normal; font-size: 13px; font-weight: 700; color: var(--k); }
+.card b { display: block; font-family: var(--display); font-weight: 500; font-size: 25px; line-height: 1.15; margin: 14px 0 10px; }
+.card span { color: var(--muted); font-size: 15px; line-height: 1.5; }
+
+/* Footer */
+.footer { padding: clamp(90px, 16vh, 160px) var(--pad) 32px; }
+.footer-kicker { color: var(--muted); margin-bottom: 10px; font-weight: 600; }
+.mail { display: inline-block; font-family: var(--display); font-weight: 500; font-variation-settings: 'opsz' 144; font-size: clamp(30px, 5.4vw, 96px); line-height: 1.05; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.mail .ch { display: inline-block; transition: transform .25s var(--ease), color .25s ease; }
+.footer-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.footer-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: clamp(50px, 10vh, 90px); color: var(--muted); font-size: 14.5px; }
+
+/* Cursor (mouse only) */
+.cursor { position: fixed; left: 0; top: 0; z-index: 80; pointer-events: none; display: none; }
+.cursor span {
+  display: grid; place-items: center; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
+  background: #fff; mix-blend-mode: difference; color: #0A0E22; font-size: 0; font-weight: 700; text-align: center; line-height: 1.1;
+  transition: width .3s var(--ease), height .3s var(--ease), margin .3s var(--ease), font-size .2s ease, background .3s ease;
+}
+.cursor.link span { width: 38px; height: 38px; margin: -19px 0 0 -19px; }
+.cursor.label span { width: 92px; height: 92px; margin: -46px 0 0 -46px; font-size: 13.5px; mix-blend-mode: normal; background: var(--accent); }
+@media (pointer: fine) {
+  html.has-cursor, html.has-cursor * { cursor: none !important; }
+  html.has-cursor .cursor { display: block; }
+}
+
+/* Smaller screens */
+@media (max-width: 900px) {
+  .hero-top { grid-template-columns: 1fr; }
+  .hero-photo { width: min(300px, 72vw); order: -1; }
+  .hero-foot { grid-template-columns: 1fr; }
+  .chips { justify-content: flex-start; }
+  .rail { display: none; }
+  .chapter { height: auto !important; }
+  .pin { position: relative; height: auto; min-height: 0; grid-template-columns: 1fr; padding: 70px var(--pad) 40px; }
+  .call-demo { grid-template-columns: 1fr; justify-items: center; }
+  .phone, .ticket { width: 100%; max-width: 340px; }
+  .also { height: auto !important; }
+  .also .pin { overflow: visible; }
+  .also-head { position: static; padding: 0 var(--pad); }
+  .track { position: static; transform: none !important; flex-direction: column; padding: 26px var(--pad) 0; }
+  .card { width: 100%; min-height: 0; }
+  .ch-visual-note { display: none; }
+}
+@media (max-width: 520px) {
+  .header nav { gap: 12px; font-size: 14px; }
+  .header .navlink.hide-sm { display: none; }
+  .stat { max-width: none; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .grain, .scroll-cue::after { animation: none; }
+  .line > span, [data-at], .call-demo { transform: none !important; opacity: 1 !important; filter: none !important; transition: none !important; }
+  #field { display: none; }
+  .chapter { height: auto !important; }
+  .pin { position: relative; height: auto; }
+}
+</style>
+</head>
+<body>
+<div class="tint" aria-hidden="true"></div>
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="header">
+  <a href="#top" class="mark">Aditya Kaushik</a>
+  <nav aria-label="Main">
+    <a href="#agrima" class="navlink hide-sm">Work</a>
+    <a href="#contact" class="navlink">Contact</a>
+    <a href="resume.pdf" class="btn small magnetic" target="_blank" rel="noreferrer" data-cursor="Open">Resume
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  </nav>
+</header>
+
+<nav class="rail" aria-label="Sections">
+  <a href="#top" style="--dot:#8FA6FF"><span>Intro</span></a>
+  <a href="#agrima" style="--dot:#8FA6FF"><span>Agrima AI</span></a>
+  <a href="#buildfest" style="--dot:#3FE0B8"><span>BuildFest</span></a>
+  <a href="#paper" style="--dot:#FFC15E"><span>Published research</span></a>
+  <a href="#ap-research" style="--dot:#FF8A7A"><span>Self-driving car study</span></a>
+  <a href="#sca" style="--dot:#C39BFF"><span>Student Code Alliance</span></a>
+  <a href="#also" style="--dot:#7FD4FF"><span>Also</span></a>
+  <a href="#contact" style="--dot:#8FA6FF"><span>Contact</span></a>
+</nav>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" id="top" data-accent="#8FA6FF" data-shape="field">
+    <div class="hero-top">
+      <h1 class="hero-name" id="hero-name" aria-label="Aditya Kaushik">
+        <span class="line" aria-hidden="true"><span>Aditya</span></span>
+        <span class="line" aria-hidden="true"><span style="--d:.12s">Kaushik</span></span>
+      </h1>
+      <figure class="hero-photo tilt" id="hero-photo">
+        <img src="headshot.jpg" alt="Aditya Kaushik in a dark suit, smiling, in front of green leaves" width="800" height="1000">
+      </figure>
+    </div>
+    <div class="hero-foot" id="hero-foot">
+      <p class="hero-intro"><strong>Computer science at the University of Maryland, College Park,</strong> specializing in machine learning. Graduating May 2030. Co-founder of Agrima AI.</p>
+      <ul class="chips" aria-label="Jump to a project">
+        <li><a class="chip" href="#agrima" style="--dot:#8FA6FF"><i></i>Agrima AI</a></li>
+        <li><a class="chip" href="#buildfest" style="--dot:#3FE0B8"><i></i>BuildFest</a></li>
+        <li><a class="chip" href="#paper" style="--dot:#FFC15E"><i></i>Published research</a></li>
+        <li><a class="chip" href="#ap-research" style="--dot:#FF8A7A"><i></i>Self-driving car study</a></li>
+        <li><a class="chip" href="#sca" style="--dot:#C39BFF"><i></i>Student Code Alliance</a></li>
+      </ul>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"></div>
+  </section>
+
+  <!-- Agrima -->
+  <section class="chapter" id="agrima" data-accent="#8FA6FF" data-shape="wave" data-len="400" style="--c:#8FA6FF">
+    <div class="pin">
+      <div class="ch-content">
+        <h2 class="ch-title" data-at="0.01" aria-label="Agrima AI"><span class="line" aria-hidden="true"><span>Agrima AI</span></span></h2>
+        <div class="ch-meta" data-at="0.03"><span>2026 to now</span><span>Co-founder, with my brother</span><span>Vapi, GPT-4o, Deepgram, n8n</span></div>
+        <p class="ch-blurb" data-at="0.05">An AI phone receptionist for HVAC, plumbing, and locksmith shops. It answers the calls they miss, works out how urgent each job is, and books it on their Google Calendar while the caller is still on the line.</p>
+        <div class="ch-stats" data-at="0.08">
+          <div class="stat tilt"><b>24/7</b><span>answers nights and weekends</span></div>
+          <div class="stat tilt"><b data-count="50">50</b><span>cold calls to shop owners for customer discovery</span></div>
+          <div class="stat tilt"><b>Hatchery</b><span>selected for UMD’s Mokhtarzada startup incubator</span></div>
+        </div>
+        <div class="ch-links" data-at="0.1">
+          <a class="btn magnetic" href="https://agrima.ai/" target="_blank" rel="noreferrer" data-cursor="Visit">Visit agrima.ai
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+      </div>
+      <p class="sr-only">Example call shown as you scroll: a driver locked out of their car calls a locksmith. Agrima answers, checks that nobody is trapped inside, asks for the vehicle details, and books an 8:30 PM appointment on the shop’s Google Calendar. A job ticket fills in as the call goes.</p>
+      <div class="call-demo" data-at="0.04" aria-hidden="true">
+        <div class="phone tilt" id="phone">
+          <div class="island"><i></i></div>
+          <div class="caller"><small>Incoming call</small><b>(301) 555-0147</b><small>to Main St. Lock &amp; Key</small></div>
+          <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <ol class="transcript" id="transcript"></ol>
+        </div>
+        <div class="ticket tilt" id="ticket">
+          <div class="ticket-head"><b>Job ticket</b><span>No. 1042</span></div>
+          <p class="ticket-src">From phone call, (301) 555-0147</p>
+          <dl>
+            <dt>Job</dt><dd data-key="job" class="empty">Listening</dd>
+            <dt>Where</dt><dd data-key="where" class="empty">Listening</dd>
+            <dt>Priority</dt><dd data-key="priority" class="empty">Listening</dd>
+            <dt>Vehicle</dt><dd data-key="vehicle" class="empty">Listening</dd>
+            <dt>Time</dt><dd data-key="time" class="empty">Listening</dd>
+          </dl>
+          <div class="cal">
+            <div class="cal-head"><span>Google Calendar</span><span>Today</span></div>
+            <div class="cal-row"><span>7 PM</span></div>
+            <div class="cal-row"><span>8 PM</span><div class="cal-event">Car lockout, 8:30</div></div>
+            <div class="cal-row"><span>9 PM</span></div>
+          </div>
+          <span class="stamp">Booked</span>
+        </div>
+        <p class="demo-caption">Keep scrolling to play an example call to a locksmith.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BuildFest -->
+  <section class="chapter" id="buildfest" data-accent="#3FE0B8" data-shape="bars" data-len="200" style="--c:#3FE0B8">
+    <div class="pin">
+      <div class="ch-content">
+        <h2 class="ch-title" data-at="0.02" aria-label="BuildFest"><span class="line" aria-hidden="true"><span>BuildFest</span></span></h2>
+        <div class="ch-meta" data-at="0.08"><span>November 2026</span><span>Team project, UMD BuildFest challenge</span><span>Python, pandas, Google Colab</span></div>
+        <p class="ch-blurb" data-at="0.14">A survey analysis tool built for a nonprofit partner. Staff upload the latest survey export and get cleaned data, charts, and a plain-English summary with flags, without writing any code.</p>
+        <div class="ch-stats" data-at="0.22">
+          <div class="stat tilt"><b>Hours to minutes</b><span>for a full analysis report</span></div>
+          <div class="stat tilt"><b data-count="1">1</b><span>click to refresh every chart with new data</span></div>
+          <div class="stat tilt"><b data-count="0">0</b><span>lines of code for staff to write</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Published research -->
+  <section class="chapter" id="paper" data-accent="#FFC15E" data-shape="page" data-len="200" style="--c:#FFC15E">
+    <div class="pin">
+      <div class="ch-content">
+        <h2 class="ch-title" data-at="0.02" aria-label="Published research"><span class="line" aria-hidden="true"><span>Published</span></span><span class="line" aria-hidden="true"><span style="--d:.08s">research</span></span></h2>
+        <div class="ch-meta" data-at="0.08"><span>November 2024</span><span>Co-author, peer reviewed</span><span>Journal of Student Research</span></div>
+        <p class="ch-blurb" data-at="0.14"><em>Challenges and Controversies in the Use of AI in Academic Writing.</em> How schools are adopting AI in writing, seen through the views of lawmakers and educators, with frameworks for ethical, regulated use. Co-authored with researchers affiliated with Cebu Normal University and the University of Maryland.</p>
+        <div class="ch-links" data-at="0.22">
+          <a class="btn magnetic" href="https://www.jsr.org/hs/index.php/path/article/view/8174" target="_blank" rel="noreferrer" data-cursor="Read">Read the paper
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AP Research -->
+  <section class="chapter" id="ap-research" data-accent="#FF8A7A" data-shape="car" data-len="200" style="--c:#FF8A7A">
+    <div class="pin">
+      <div class="ch-content">
+        <h2 class="ch-title" data-at="0.02" aria-label="Self-driving car study"><span class="line" aria-hidden="true"><span>Self-driving</span></span><span class="line" aria-hidden="true"><span style="--d:.08s">car study</span></span></h2>
+        <div class="ch-meta" data-at="0.08"><span>2024 to 2025</span><span>Independent researcher, AP Research</span><span>Study design, field data, statistics</span></div>
+        <p class="ch-blurb" data-at="0.14">A year-long study on how car advertising affects people’s willingness to ride in self-driving cars. I collected original data in person at dealerships across New Jersey, then validated and analyzed it.</p>
+        <div class="ch-stats" data-at="0.2">
+          <div class="stat tilt"><b data-count="40">40</b><span>page college-level paper</span></div>
+          <div class="stat tilt"><b>1 year</b><span>from study design to final paper</span></div>
+          <div class="stat tilt"><b>Capstone</b><span>AP Capstone Diploma earned</span></div>
+        </div>
+        <div class="ch-links" data-at="0.26">
+          <a class="btn magnetic" href="https://docs.google.com/document/d/1fdEPH2zVyh-c7E5yLHcUPAZ-QAcrzl3qKPWLFdkbiUQ/edit?usp=sharing" target="_blank" rel="noreferrer" data-cursor="Read">Read the paper
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Student Code Alliance -->
+  <section class="chapter" id="sca" data-accent="#C39BFF" data-shape="code" data-len="200" style="--c:#C39BFF">
+    <div class="pin">
+      <div class="ch-content">
+        <h2 class="ch-title" data-at="0.02" aria-label="Student Code Alliance"><span class="line" aria-hidden="true"><span>Student Code</span></span><span class="line" aria-hidden="true"><span style="--d:.08s">Alliance</span></span></h2>
+        <div class="ch-meta" data-at="0.08"><span>2024 to 2026</span><span>Founder and chapter president</span><span>Java, Python, C++</span></div>
+        <p class="ch-blurb" data-at="0.14">A student-run nonprofit that teaches kids to code. I founded branches on Long Island, in New Jersey, and in Monroe, taught kindergarten through eighth graders, and built a shared library of example code for every lesson.</p>
+        <div class="ch-stats" data-at="0.2">
+          <div class="stat tilt"><b data-count="3">3</b><span>branches founded</span></div>
+          <div class="stat tilt"><b data-count="30" data-suffix="+">30+</b><span>students taught</span></div>
+          <div class="stat tilt"><b data-count="100" data-suffix="+">100+</b><span>files in the reference code library</span></div>
+        </div>
+        <div class="ch-links" data-at="0.26">
+          <a class="btn magnetic" href="https://studentcodealliance.org/" target="_blank" rel="noreferrer" data-cursor="Visit">Visit the site
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Also: horizontal scroll -->
+  <section class="chapter also" id="also" data-accent="#7FD4FF" data-shape="field" data-len="260">
+    <div class="pin">
+      <div class="also-head" data-at="0.0"><h2>Also</h2><p>Leadership, research in progress, and honors.</p></div>
+      <div class="track" id="track">
+        <article class="card tilt" style="--k:#7FD4FF"><em>Research in progress</em><div><b>The WTO and India’s agrarian crisis</b><span>Analyzing historical records, economic data, and policy documents with a University of Chicago affiliate.</span></div></article>
+        <article class="card tilt" style="--k:#FFC15E"><em>Leadership</em><div><b>President, MTHS Technology Student Association</b><span>Led a 100+ member chapter. 1st place regionally in Engineering Design and a national qualifier.</span></div></article>
+        <article class="card tilt" style="--k:#3FE0B8"><em>Leadership</em><div><b>Council leader, MTHS STEM Academy</b><span>Led a 200+ student community and planned 14+ workshops for students and families.</span></div></article>
+        <article class="card tilt" style="--k:#FF8A7A"><em>Hackathon</em><div><b>Lockheed Martin NJ State Hackathon</b><span>Top 10 finalist.</span></div></article>
+        <article class="card tilt" style="--k:#C39BFF"><em>Community</em><div><b>Director of event coordination, COSY Monroe</b><span>Taught 100+ seniors to use websites and online booking tools.</span></div></article>
+        <article class="card tilt" style="--k:#8FA6FF"><em>Honors</em><div><b>AP Capstone Diploma, AP Scholar with Distinction</b><span>Monroe Township High School, 4.0 GPA, top 10% of class.</span></div></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="contact" data-accent="#8FA6FF" data-shape="field">
+  <p class="footer-kicker">Get in touch</p>
+  <a href="mailto:adityakaushik20088@gmail.com" class="mail" id="mail" data-cursor="Email me" aria-label="Email adityakaushik20088@gmail.com">adityakaushik20088@gmail.com</a>
+  <div class="footer-actions">
+    <a class="btn magnetic" href="mailto:adityakaushik20088@gmail.com" style="--c:#8FA6FF">Send an email
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    <button class="btn ghost magnetic" type="button" id="copy" style="--c:#8FA6FF">Copy email</button>
+    <a class="btn ghost magnetic" href="https://www.linkedin.com/in/aditya-kaushik-8032b728a" target="_blank" rel="noreferrer" style="--c:#7FD4FF">LinkedIn
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    <a class="btn ghost magnetic" href="https://github.com/SoftwareSurfer" target="_blank" rel="noreferrer" style="--c:#C39BFF">GitHub
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    <a class="btn ghost magnetic" href="resume.pdf" target="_blank" rel="noreferrer" style="--c:#FFC15E">Resume
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  </div>
+  <div class="footer-row"><span>College Park, MD</span><span>Designed and built by Aditya Kaushik</span></div>
+</footer>
+
+<div class="cursor" aria-hidden="true"><span></span></div>
+<div class="grain" aria-hidden="true"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function () {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = window.matchMedia('(pointer: fine)').matches;
+  const isNarrow = () => window.innerWidth <= 900;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+
+  /* Smooth scrolling */
+  let lenis = null;
+  if (window.Lenis && !reduce) { lenis = new window.Lenis({ lerp: 0.09, smoothWheel: true }); }
+  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const el = document.querySelector(a.getAttribute('href'));
+      if (!el) return;
+      e.preventDefault();
+      if (lenis) lenis.scrollTo(el, { offset: 0, duration: 1.4 });
+      else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+
+  /* Chapters: set pinned heights, collect staged elements */
+  const chapters = [...document.querySelectorAll('.chapter')].map((sec) => ({
+    sec,
+    len: Number(sec.dataset.len || 200),
+    staged: [...sec.querySelectorAll('[data-at]')].map((el) => ({ el, at: Number(el.dataset.at) })),
+    content: sec.querySelector('.ch-content'),
+    p: 0
+  }));
+  function sizeChapters() {
+    chapters.forEach((c) => { c.sec.style.height = (isNarrow() || reduce) ? '' : c.len + 'vh'; });
+  }
+  sizeChapters();
+
+  /* Count-up numbers */
+  function countUp(b, on) {
+    const target = Number(b.dataset.count), suffix = b.dataset.suffix || '';
+    if (!on) { b.textContent = '0' + suffix; b._done = false; return; }
+    if (b._done) return;
+    b._done = true;
+    const start = performance.now(), dur = 1100;
+    const tick = (now) => {
+      const t = clamp((now - start) / dur, 0, 1), e = 1 - Math.pow(1 - t, 3);
+      b.textContent = Math.round(target * e) + suffix;
+      if (t < 1 && b._done) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  /* Hero intro */
+  const heroName = document.getElementById('hero-name');
+  requestAnimationFrame(() => heroName.classList.add('on'));
+
+  /* Active section: accent color, particle shape, rail */
+  const rail = [...document.querySelectorAll('.rail a')];
+  let activeShape = 'field', activeAccent = '#8FA6FF';
+  const sectionIO = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const t = e.target;
+      activeAccent = t.dataset.accent; activeShape = t.dataset.shape || 'field';
+      document.body.style.setProperty('--accent', activeAccent);
+      rail.forEach((r) => r.classList.toggle('on', r.getAttribute('href') === '#' + t.id));
+      field.setShape(activeShape, activeAccent);
+    });
+  }, { rootMargin: '-48% 0px -48% 0px' });
+
+  /* Agrima scroll-driven call */
+  const steps = [
+    { who: 'caller', text: 'Hi, I locked my keys in my car. I’m in the grocery lot on Main St.', fill: { job: 'Car lockout', where: 'Grocery lot, Main St' } },
+    { who: 'agent', text: 'I can help. First, is anyone or any pet locked inside the car?' },
+    { who: 'caller', text: 'No, just my keys.', fill: { priority: 'Urgent, same day' } },
+    { who: 'agent', text: 'Okay. What’s the year, make, and model?' },
+    { who: 'caller', text: 'A 2019 Civic. It’s push-start.', fill: { vehicle: '2019 Civic, push-start' } },
+    { who: 'agent', text: 'Thanks. I have an opening today at 8:30 PM. Does that work?' },
+    { who: 'caller', text: 'Yes, that works.', fill: { time: 'Today, 8:30 PM' } },
+    { who: 'agent', text: 'You’re all set for 8:30 PM tonight at the grocery lot on Main St.' }
+  ];
+  const START = 0.16, END = 0.8;
+  const transcript = document.getElementById('transcript');
+  const phone = document.getElementById('phone');
+  const ticket = document.getElementById('ticket');
+  const ddMap = {};
+  ticket.querySelectorAll('dd').forEach((dd) => { ddMap[dd.dataset.key] = dd; });
+  const bubbleEls = steps.map((s) => {
+    const li = document.createElement('li');
+    li.className = s.who + '-line';
+    li.textContent = s.text;
+    transcript.appendChild(li);
+    return li;
+  });
+  const typingEl = document.createElement('li');
+  typingEl.className = 'typing';
+  typingEl.innerHTML = '<i></i><i></i><i></i>';
+  let lastShown = -2;
+  function updateCall(p) {
+    const span = (END - START) / (steps.length - 1);
+    let shown = -1;
+    steps.forEach((s, i) => { if (p >= START + i * span) shown = i; });
+    const next = shown + 1;
+    const typing = next < steps.length && steps[next].who === 'agent' && p >= START + next * span - span * 0.45;
+    if (typing && typingEl.parentNode !== transcript) transcript.appendChild(typingEl);
+    if (typing) { transcript.appendChild(typingEl); requestAnimationFrame(() => typingEl.classList.add('show')); }
+    else typingEl.classList.remove('show');
+    if (shown === lastShown) return;
+    lastShown = shown;
+    bubbleEls.forEach((li, i) => li.classList.toggle('show', i <= shown));
+    const filled = {};
+    steps.forEach((s, i) => { if (i <= shown && s.fill) Object.assign(filled, s.fill); });
+    Object.keys(ddMap).forEach((k) => {
+      const dd = ddMap[k], val = filled[k];
+      if (val && dd.textContent !== val) { dd.textContent = val; dd.classList.remove('empty'); dd.classList.add('flash'); setTimeout(() => dd.classList.remove('flash'), 600); }
+      if (!val && !dd.classList.contains('empty')) { dd.textContent = 'Listening'; dd.classList.add('empty'); }
+    });
+    ticket.classList.toggle('done', shown === steps.length - 1);
+    phone.classList.toggle('talk-agent', shown >= 0 && steps[shown].who === 'agent');
+    phone.classList.toggle('talk-caller', shown >= 0 && steps[shown].who === 'caller');
+  }
+
+  /* "Also" horizontal track */
+  const track = document.getElementById('track');
+  const alsoCh = chapters.find((c) => c.sec.id === 'also');
+
+  /* Scroll updates */
+  const header = document.querySelector('.header');
+  const bar = document.querySelector('.progress');
+  const heroPhoto = document.getElementById('hero-photo');
+  const heroFoot = document.getElementById('hero-foot');
+  function onScroll() {
+    const y = window.scrollY, vh = window.innerHeight;
+    header.classList.toggle('scrolled', y > 40);
+    const max = document.documentElement.scrollHeight - vh;
+    bar.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
+    if (!reduce) {
+      const h = clamp(y / vh, 0, 1);
+      heroName.style.transform = 'translateY(' + (-h * 90) + 'px)';
+      heroName.style.opacity = 1 - h * 0.9;
+      heroFoot.style.opacity = 1 - h * 1.4;
+    }
+    chapters.forEach((c) => {
+      const r = c.sec.getBoundingClientRect();
+      let p;
+      if (reduce) p = 1;
+      else if (isNarrow()) p = clamp((vh * 0.85 - r.top) / Math.max(r.height * 0.75, 1), 0, 1);
+      else { const total = r.height - vh; p = total > 0 ? clamp(-r.top / total, 0, 1) : (r.top < vh * 0.6 ? 1 : 0); }
+      c.p = p;
+      c.staged.forEach((s) => {
+        const on = p >= s.at;
+        if (s.el.classList.contains('on') !== on) {
+          s.el.classList.toggle('on', on);
+          s.el.querySelectorAll('[data-count]').forEach((b) => countUp(b, on));
+        }
+      });
+      if (c.content && !isNarrow() && !reduce) {
+        const out = smooth(0.9, 1, p);
+        c.content.style.transform = 'translateY(' + (-out * 50) + 'px)';
+        c.content.style.opacity = 1 - out * 0.75;
+      }
+      if (c.sec.id === 'agrima') updateCall(p);
+    });
+    if (alsoCh && !isNarrow() && !reduce) {
+      const dist = track.scrollWidth - window.innerWidth;
+      const t = smooth(0.08, 0.92, alsoCh.p);
+      track.style.transform = 'translate(' + (-t * Math.max(dist, 0)) + 'px, -36%)';
+    }
+  }
+
+  /* Particle field: dots that reshape for each section and react to the mouse */
+  const field = (function () {
+    const canvas = document.getElementById('field');
+    const ctx = canvas.getContext('2d');
+    let W = 0, H = 0, dpr = 1, N = 0, parts = [], shapes = {}, shape = 'field';
+    let color = [143, 166, 255], target = [143, 166, 255];
+    const mouse = { x: -9999, y: -9999 };
+    const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+
+    function slot() {
+      if (isNarrow()) return { x: W * 0.08, y: H * 0.18, w: W * 0.84, h: H * 0.6 };
+      return { x: W * 0.55, y: H * 0.17, w: W * 0.36, h: H * 0.7 };
+    }
+    function sample(draw) {
+      const c = document.createElement('canvas');
+      c.width = W; c.height = H;
+      const g = c.getContext('2d');
+      g.fillStyle = '#fff'; g.strokeStyle = '#fff';
+      const s = slot();
+      draw(g, s);
+      const data = g.getImageData(0, 0, W, H).data;
+      const step = Math.max(3, Math.round(Math.sqrt((s.w * s.h) / (N * 2.6))));
+      const pts = [];
+      for (let y = Math.floor(s.y); y < s.y + s.h; y += step) {
+        for (let x = Math.floor(s.x); x < s.x + s.w; x += step) {
+          if (data[(y * W + x) * 4 + 3] > 120) pts.push([x, y]);
+        }
+      }
+      for (let i = pts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pts[i], pts[j]] = [pts[j], pts[i]]; }
+      const out = [];
+      for (let i = 0; i < N; i++) {
+        const p = pts[i % Math.max(pts.length, 1)] || [W / 2, H / 2];
+        const jit = i >= pts.length ? 2.5 : 0;
+        out.push([p[0] + (Math.random() - .5) * jit, p[1] + (Math.random() - .5) * jit]);
+      }
+      return out;
+    }
+    function rr(g, x, y, w, h, r) { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); }
+    function build() {
+      const s = slot();
+      shapes.field = parts.map((p) => [p.fx * W, p.fy * H]);
+      shapes.bars = sample((g, s) => {
+        const hs = [.32, .5, .44, .7, .92], n = hs.length, gap = s.w / n, bw = gap * .62, base = s.y + s.h * .92;
+        hs.forEach((h, i) => { rr(g, s.x + i * gap + (gap - bw) / 2, base - s.h * .85 * h, bw, s.h * .85 * h, 10); g.fill(); });
+        g.fillRect(s.x, base + 10, s.w, 4);
+      });
+      shapes.page = sample((g, s) => {
+        const w = Math.min(s.w * .7, s.h * .6), h = s.h * .9, x = s.x + (s.w - w) / 2, y = s.y + s.h * .05;
+        g.lineWidth = 5; rr(g, x, y, w, h, 16); g.stroke();
+        g.fillRect(x + w * .1, y + h * .09, w * .8, 12); g.fillRect(x + w * .1, y + h * .15, w * .55, 12);
+        for (let i = 0; i < 9; i++) g.fillRect(x + w * .1, y + h * (.27 + i * .072), w * (i % 3 === 2 ? .55 : .8), 5);
+      });
+      shapes.car = sample((g, s) => {
+        const cx = s.x + s.w / 2, cy = s.y + s.h * .58, w = s.w * .86, bh = s.h * .16;
+        rr(g, cx - w / 2, cy - bh / 2, w, bh, bh * .45); g.fill();
+        g.beginPath(); g.moveTo(cx - w * .28, cy - bh / 2); g.lineTo(cx - w * .16, cy - bh * 1.45); g.lineTo(cx + w * .2, cy - bh * 1.45); g.lineTo(cx + w * .34, cy - bh / 2); g.closePath(); g.fill();
+        g.globalCompositeOperation = 'destination-out';
+        g.beginPath(); g.moveTo(cx - w * .2, cy - bh * .6); g.lineTo(cx - w * .13, cy - bh * 1.25); g.lineTo(cx + w * .01, cy - bh * 1.25); g.lineTo(cx + w * .01, cy - bh * .6); g.closePath(); g.fill();
+        g.beginPath(); g.moveTo(cx + w * .05, cy - bh * .6); g.lineTo(cx + w * .05, cy - bh * 1.25); g.lineTo(cx + w * .18, cy - bh * 1.25); g.lineTo(cx + w * .27, cy - bh * .6); g.closePath(); g.fill();
+        g.globalCompositeOperation = 'source-over';
+        const wr = bh * .62;
+        [cx - w * .3, cx + w * .3].forEach((wx) => { g.beginPath(); g.arc(wx, cy + bh * .45, wr, 0, Math.PI * 2); g.fill(); });
+        g.lineWidth = 5;
+        [1, 2, 3].forEach((k) => { g.beginPath(); g.arc(cx + w * .02, cy - bh * 1.45, k * bh * .55, Math.PI * 1.18, Math.PI * 1.82); g.stroke(); });
+      });
+      shapes.code = sample((g, s) => {
+        let size = s.h * .5;
+        g.font = '700 ' + size + 'px Georgia, serif';
+        const m = g.measureText('</>').width;
+        if (m > s.w) { size *= s.w / m * .95; g.font = '700 ' + size + 'px Georgia, serif'; }
+        g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillText('</>', s.x + s.w / 2, s.y + s.h / 2);
+      });
+    }
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const want = isNarrow() ? 520 : 1150;
+      if (want !== N) {
+        N = want;
+        parts = Array.from({ length: N }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, fx: Math.random(), fy: Math.random(), seed: Math.random() * 6.283, r: Math.random() * .9 + .9 }));
+      }
+      build();
+    }
+    function setShape(name, accent) { shape = shapes[name] || name === 'wave' ? name : 'field'; target = hex(accent); }
+    function frame(t) {
+      const time = t / 1000;
+      color = color.map((c, i) => c + (target[i] - c) * .06);
+      ctx.clearRect(0, 0, W, H);
+      const narrow = isNarrow();
+      const alpha = shape === 'field' ? .42 : shape === 'wave' ? .32 : (narrow ? .22 : .9);
+      const pts = shapes[shape];
+      const near = [];
+      ctx.fillStyle = 'rgba(' + color.map(Math.round).join(',') + ',' + alpha + ')';
+      ctx.beginPath();
+      for (let i = 0; i < N; i++) {
+        const p = parts[i];
+        let tx, ty;
+        if (shape === 'wave') {
+          const lane = i % 4, u = i / N;
+          tx = u * W * 1.1 - W * .05;
+          const amp = H * (.07 - lane * .012) * (1 + .35 * Math.sin(time * .9 + lane));
+          ty = H * (narrow ? .8 : .78) + Math.sin(tx * .006 + time * 1.7 + lane * 1.3) * amp + Math.sin(tx * .017 - time * 2.3) * amp * .3;
+        } else if (shape === 'field') {
+          tx = pts[i][0] + Math.sin(time * .35 + p.seed) * 18;
+          ty = pts[i][1] + Math.cos(time * .3 + p.seed) * 18;
+        } else {
+          tx = pts[i][0] + Math.sin(time * 1.2 + p.seed) * 1.6;
+          ty = pts[i][1] + Math.cos(time * 1.1 + p.seed) * 1.6;
+        }
+        p.vx += (tx - p.x) * .04; p.vy += (ty - p.y) * .04;
+        const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+        if (d2 < 16900) {
+          const d = Math.sqrt(d2) || 1, f = (1 - d / 130) * 6;
+          p.vx += dx / d * f; p.vy += dy / d * f;
+          if (near.length < 80) near.push(p);
+        }
+        p.vx *= .8; p.vy *= .8;
+        p.x += p.vx; p.y += p.vy;
+        ctx.moveTo(p.x + p.r, p.y);
+        ctx.arc(p.x, p.y, p.r, 0, 6.283);
+      }
+      ctx.fill();
+      if (near.length > 1) {
+        ctx.lineWidth = 1;
+        for (let a = 0; a < near.length; a++) {
+          for (let b = a + 1; b < near.length; b++) {
+            const dx = near[a].x - near[b].x, dy = near[a].y - near[b].y, d = Math.sqrt(dx * dx + dy * dy);
+            if (d < 64) {
+              ctx.strokeStyle = 'rgba(' + color.map(Math.round).join(',') + ',' + (1 - d / 64) * .45 + ')';
+              ctx.beginPath(); ctx.moveTo(near[a].x, near[a].y); ctx.lineTo(near[b].x, near[b].y); ctx.stroke();
+            }
+          }
+        }
+      }
+    }
+    window.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+    document.addEventListener('mouseleave', () => { mouse.x = mouse.y = -9999; });
+    return { resize, setShape, frame };
+  })();
+
+  /* Mouse interactions: magnetic buttons, tilt, cursor, footer letters */
+  if (fine && !reduce) {
+    document.querySelectorAll('.magnetic').forEach((el) => {
+      el.addEventListener('mousemove', (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .3) + 'px,' + ((e.clientY - r.top - r.height / 2) * .4) + 'px)';
+      });
+      el.addEventListener('mouseleave', () => { el.style.transition = 'transform .5s cubic-bezier(.3,1.4,.5,1)'; el.style.transform = ''; setTimeout(() => { el.style.transition = ''; }, 500); });
+    });
+    document.querySelectorAll('.tilt').forEach((el) => {
+      const max = el.classList.contains('stat') ? 8 : 10;
+      el.addEventListener('mousemove', (e) => {
+        const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        el.style.transform = 'perspective(900px) rotateX(' + ((.5 - y) * max) + 'deg) rotateY(' + ((x - .5) * max) + 'deg)';
+        el.style.setProperty('--gx', (x * 100) + '%'); el.style.setProperty('--gy', (y * 100) + '%');
+      });
+      el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+    });
+  }
+  const mail = document.getElementById('mail');
+  const mailText = mail.textContent;
+  mail.textContent = '';
+  const mailChars = [...mailText].map((ch) => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = ch; s.setAttribute('aria-hidden', 'true'); mail.appendChild(s); return s; });
+  if (fine && !reduce) {
+    window.addEventListener('mousemove', (e) => {
+      const r = mail.getBoundingClientRect();
+      if (e.clientY < r.top - 160 || e.clientY > r.bottom + 160) { mailChars.forEach((s) => { s.style.transform = ''; s.style.color = ''; }); return; }
+      mailChars.forEach((s) => {
+        const b = s.getBoundingClientRect(), dx = e.clientX - (b.left + b.width / 2), dy = e.clientY - (b.top + b.height / 2);
+        const k = clamp(1 - Math.sqrt(dx * dx + dy * dy) / 150, 0, 1);
+        s.style.transform = 'translateY(' + (-k * 16) + 'px)';
+        s.style.color = k > .35 ? 'var(--accent)' : '';
+      });
+    }, { passive: true });
+  }
+  const copyBtn = document.getElementById('copy');
+  copyBtn.addEventListener('click', () => {
+    const done = () => { copyBtn.textContent = 'Copied'; setTimeout(() => { copyBtn.textContent = 'Copy email'; }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(mailText).then(done, () => { copyBtn.textContent = mailText; });
+    else copyBtn.textContent = mailText;
+  });
+
+  const cursor = document.querySelector('.cursor');
+  const cursorDot = cursor.querySelector('span');
+  if (fine) {
+    document.documentElement.classList.add('has-cursor');
+    let x = -100, y = -100, cx = -100, cy = -100;
+    window.addEventListener('mousemove', (e) => { x = e.clientX; y = e.clientY; }, { passive: true });
+    document.addEventListener('mouseover', (e) => {
+      const labelled = e.target.closest('[data-cursor]');
+      const link = e.target.closest('a, button');
+      cursor.classList.toggle('label', !!labelled);
+      cursor.classList.toggle('link', !!link && !labelled);
+      cursorDot.textContent = labelled ? labelled.dataset.cursor : '';
+    });
+    const follow = () => { cx += (x - cx) * (reduce ? 1 : .22); cy += (y - cy) * (reduce ? 1 : .22); cursor.style.transform = 'translate(' + cx + 'px,' + cy + 'px)'; requestAnimationFrame(follow); };
+    follow();
+  }
+
+  /* Start */
+  document.querySelectorAll('[data-accent]').forEach((el) => sectionIO.observe(el));
+  if (!reduce) field.resize();
+  onScroll();
+  window.addEventListener('resize', () => { sizeChapters(); if (!reduce) field.resize(); onScroll(); });
+  window.addEventListener('scroll', () => { if (!lenis) onScroll(); }, { passive: true });
+  function loop(t) {
+    if (lenis) { lenis.raf(t); onScroll(); }
+    if (!reduce) field.frame(t);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
